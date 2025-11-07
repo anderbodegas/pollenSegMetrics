@@ -17,7 +17,7 @@ import pandas as pd
 folR0 = 'IMAGES/RAW/'
 folC0 = 'IMAGES/CLEANED/'
 
-# Get names of annotated images and repeated images
+# Get names for annotated images and repeated images
 masLis = [masNam[:-4] for masNam in os.listdir('ANNOTATIONS/MASKS')]
 imgRep = pd.read_csv('FILES/imgRep.csv')
 imgRep = list(imgRep['imgName'])
