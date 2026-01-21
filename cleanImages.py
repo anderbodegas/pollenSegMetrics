@@ -7,7 +7,7 @@ folder.
 
 #-----------------------------------------------------------------------------#
 
-from utils import assMap, speMap, macMap
+from utils import assayLong2Short, speciesLong2Short, shape2Macroscopy
 
 import os
 import cv2
@@ -16,82 +16,85 @@ import json
 
 #-----------------------------------------------------------------------------#
 
-# Folder of raw and cleaned images
-folR0 = 'IMAGES/RAW'
-folC = 'IMAGES/CLEAN'
+# Folders for raw and clean images
+folderRaw0 = 'IMAGES/RAW'
+folderClean = 'IMAGES/CLEAN'
 
-# Get names for annotated images and repeated images
-masLis = [masNam[:-4] for masNam in os.listdir('ANNOTATIONS/MASKS')]
-imgRep = pd.read_csv('FILES/imgRep.csv')
-imgNoi = pd.read_csv('FILES/imgNoisy.csv')
-imgRep = list(imgRep['imgName'])
-imgNoi = list(imgNoi['imgName'])
+# Get names for annotated and repeated and noisy images
+maskList = [maskName[:-4] for maskName in os.listdir('ANNOTATIONS/MASKS')]
+imageListRepeated = pd.read_csv('FILES/imageListRepeated.csv')
+imageListNoisy = pd.read_csv('FILES/imageListNoisy.csv')
+imageListRepeated = list(imageListRepeated['imageName'])
+imageListNoisy = list(imageListNoisy['imageName'])
 
-# Name mappings
+# Initialize name mapping
+imageNameOriginal2New = {}
+countHoshino = 1
 
-namMap = {}
-cont = 1
-
-# Loop over year folders
-for ass in os.listdir(folR0):
+# Loop over assay folders
+for assay in os.listdir(folderRaw0):
 
     # Print assay
-    print(ass)
+    print(assay)
 
-    folR1 = os.path.join(folR0, ass)
+    # Get next level of raw folder
+    folderRaw1 = os.path.join(folderRaw0, assay)
 
     # Loop over species folders
-    for spe in os.listdir(folR1):
+    for species in os.listdir(folderRaw1):
 
         # Print species
-        print(spe)
+        print(species)
 
-        folR = os.path.join(folR1, spe)
+        # Get next level of raw folder
+        folderRaw = os.path.join(folderRaw1, species)
 
         # Loop over raw images within each species
-        for imgNam in os.listdir(folR):
+        for imageName in os.listdir(folderRaw):
 
             # Ignore image if is repeated
-            if imgNam[:-4] in imgRep:
-                print(f'{imgNam} repeated')
+            if imageName[:-4] in imageListRepeated:
+                print(f'{imageName} repeated')
                 continue
 
             # Ignore image if its excesively noisy
-            if imgNam[:-4] in imgNoi:
-                print(f'{imgNam} noisy')
+            if imageName[:-4] in imageListNoisy:
+                print(f'{imageName} noisy')
                 continue
 
             # Read the image
-            img = cv2.imread(
-                filename = os.path.join(folR, imgNam),
+            image = cv2.imread(
+                filename = os.path.join(folderRaw, imageName),
                 flags = cv2.IMREAD_UNCHANGED
             )
             
             # Get shape
-            shp = img.shape
+            shape = image.shape
 
-            # Get only the RGB channels in case it's a multi-channel image
-            if len(shp) > 2:
-                if shp[2] > 3:
-                    img = img[..., :3]
+            # Get only the RGB channels in case it has more channels
+            if len(shape) > 2:
+                if shape[2] > 3:
+                    image = image[..., :3]
                 
                 # Convert RGB images to grayscale
-                img = cv2.cvtColor(src = img, code = cv2.COLOR_BGR2GRAY)
+                image = cv2.cvtColor(src = image, code = cv2.COLOR_BGR2GRAY)
 
             # Get new shape
-            shp = img.shape
+            shape = image.shape
 
-            # Invert required images to ensure pollen objects appear darker
-            if shp == (1944, 2592):
-                img = cv2.bitwise_not(src = img)
+            # Invert Leica images to ensure pollen objects appear dark
+            if shape == (1944, 2592):
+                image = cv2.bitwise_not(src = image)
 
             # Min-Max normalize the whole image
-            img = img - img.min()
-            img = ((img / img.max()) * 255).astype('uint8')
+            image = image - image.min()
+            image = ((image / image.max()) * 255).astype('uint8')
 
             # Create name
-            if ass != 'HOSHINO':
-                name = imgNam[:-4].replace(
+            if assay != 'HOSHINO':
+
+                # Standardize notation
+                name = imageName[:-4].replace(
                     '-', '_'
                 ).replace(
                     '.', '_'
@@ -104,27 +107,48 @@ for ass in os.listdir(folR0):
                 ).replace(
                     '_ch00', ''
                 )
-                name = f'{assMap[ass]}_{speMap[spe]}_{macMap[shp]}_{name}'
+                name = (
+                    f'{assayLong2Short[assay]}_'
+                    f'{speciesLong2Short[species]}_'
+                    f'{shape2Macroscopy[shape]}_'
+                    f'{name}'
+                )
             else:
-                name = f'{assMap[ass]}_{speMap[spe]}_{macMap[shp]}_{cont}'
-                cont += 1
+                name = (
+                    f'{assayLong2Short[assay]}_'
+                    f'{speciesLong2Short[species]}_'
+                    f'{shape2Macroscopy[shape]}_'
+                    f'{countHoshino}'
+                )
+                countHoshino += 1
 
+            # Eliminate 'BIS' from names
             if name == 'A23_PUM_LEI_CM44_BQ6_2_BIS_1':
                 name = 'A23_PUM_LEI_CM44_BQ6_2_4'
             elif name == 'A23_PUM_LEI_CM44_BQ6_2_BIS_2':
                 name = 'A23_PUM_LEI_CM44_BQ6_2_5'
 
-            if name in namMap.keys():
-                raise Exception(f'Nombre ya existe ({name})')
-            namMap.update({imgNam[:-4]: name})
+            # Check if name already exists
+            if imageName[:-4] in imageNameOriginal2New.keys():
+                print(f'Nombre original ya existe: {imageName[:-4]}')
+                continue
+            
+            if name in imageNameOriginal2New.values():
+                print(f'Nombre nuevo ya existe: {name}')
+                continue
 
+            # Update mapping
+            imageNameOriginal2New.update({imageName[:-4]: name})
+
+            # Print new name
             print(name)
 
             # Write the image in the cleaned folder
             cv2.imwrite(
-                filename = os.path.join(folC, f'{name}.png'),
-                img = img
+                filename = os.path.join(folderClean, f'{name}.png'),
+                img = image
             )
 
-with open('FILES/namMap.json', 'w') as f:
-    json.dump(namMap, f, indent = 4)
+# Save the name mapping for next scripts
+with open('FILES/imageNameOriginal2New.json', 'w') as f:
+    json.dump(imageNameOriginal2New, f, indent = 4)
