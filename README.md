@@ -105,13 +105,13 @@ Processes the visually scored images, obtaining predicted masks and calculating 
 
 ---
 
-### `inference_visually_scored.py`
+### `select_highly_sensitive_images.py`
 
 Gets the segmentation-derived metrics for each visually scored image, plots the distribution of their EI with the calculated thresholds, and selects the highly sensitive images.
 
 ---
 
-### `inference_visually_scored.py`
+### `evaluate_inference_metrics.py`
 
 Gets the revised segmentation-derived metrics for each visually-scored image and compares them with the visual scores by using the Spearman's correlation, generating violin plots to visualize the relationship between variables.
 
