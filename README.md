@@ -31,10 +31,10 @@ Pixel values correspond to the following classes:
 
 | Label value | Class name           |
 |-------------|----------------------|
-| 0           | background           |
-| 1           | non_germinated_grain |
-| 2           | germinated_grain     |
-| 3           | pollen_tube          |
+| 0           | Background           |
+| 1           | Non-germinated grain |
+| 2           | Germinated grain     |
+| 3           | Pollen tube          |
 
 In cases of overlapping annotations, pixel labels are assigned using the following priority: non_germinated_grain > germinated_grain > pollen_tube, ensuring that minority classes overwrite lower-priority labels during mask construction.
 
