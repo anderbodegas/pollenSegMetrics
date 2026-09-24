@@ -58,6 +58,12 @@ Test images are not patched so test metrics can be calculated at the full image 
 
 ---
 
+### `split_train_val_test_kld.py`
+
+Calculates the per-class pixel distribution for each annotated image. Then, it splits annotated images into train, val, and test minimizing the Kullback-Leibler divergence between the full pixel distribution and the pixel distribution in each split for each species.
+
+---
+
 ### `datasets.py`
 
 Contains the PyTorch dataset of patched pollen images ready for training.
