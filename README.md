@@ -58,6 +58,18 @@ Test images are not patched so test metrics can be calculated at the full image 
 
 ---
 
+### `datasets.py`
+
+Contains the PyTorch dataset of patched pollen images ready for training.
+
+---
+
+### `models.py`
+
+Contains all the models used in the study, including foundation-based models and baseline models from SMP.
+
+---
+
 ### `train_models.py`
 
 Trains the selected model using the CucucPollen annotated subset, previously patched. A set of baseline models can be selected using the SMP package, including U-Net, U-Net++, Deeplabv3, Deeplabv3+, and Segformer. Similarly, a set of foundation-based models can be also selected, incluiding encoders such as SAM3, MedSAM3, Dinov3ViT, CLIP, and MAE. Two decoder configurations can be selected for the latter models: the standard DPT and our proposed architecture.
@@ -65,7 +77,7 @@ Trains the selected model using the CucucPollen annotated subset, previously pat
 The script:
 
 1. Creates torch datasets and dataloaders.
-2. Randomly initializes models (foundation encoders remain frozen).
+2. Initializes models (foundation encoders remain frozen).
 3. Performs training and validation loops.
 4. Saves logs and best checkpoint to `checkpoints/{model_name}`.
    
@@ -87,9 +99,33 @@ The script:
 
 ---
 
+### `inference_visually_scored.py`
+
+Processes the visually scored images, obtaining predicted masks and calculating the segmentation-derived metrics, as well as their corresponding expected impacts.
+
+---
+
+### `inference_visually_scored.py`
+
+Gets the segmentation-derived metrics for each visually scored image, plots the distribution of their EI with the calculated thresholds, and selects the highly sensitive images.
+
+---
+
+### `inference_visually_scored.py`
+
+Gets the revised segmentation-derived metrics for each visually-scored image and compares them with the visual scores by using the Spearman's correlation, generating violin plots to visualize the relationship between variables.
+
+---
+
 ### `utils.py`
 
-Contains shared utility functions used across scripts.
+Contains some variables needed in other scripts.
+
+---
+
+### `functions.py`
+
+Contains some functions and classes needed for the rest of scripts.
 
 ---
 
