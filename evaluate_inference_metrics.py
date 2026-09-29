@@ -16,15 +16,15 @@ import seaborn as sns
 #-----------------------------------------------------------------------------#
 
 map_traits = {
-    'pollen_quantity': 'Pollen Quantity',
-    'germination_ratio': 'Germination Ratio',
-    'tube_development': 'Tube Development'
+    'pollen_number': 'Pollen Quantity',
+    'germination': 'Germination Ratio',
+    'tube_length': 'Tube Development'
 }
 
 map_metrics_latex = {
-    'pollen_quantity': r'$PQ$',
-    'germination_ratio': r'$GR$',
-    'tube_development': r'$TD$'
+    'pollen_number': r'$PQ$',
+    'germination': r'$GR$',
+    'tube_length': r'$TD$'
 }
 
 # Read visual scores and revised model metrics
@@ -32,10 +32,10 @@ metrics = pd.read_excel('inference/inference_metrics_revised.xlsx')
 metrics['species'] = metrics['image_name'].str.split('_').str[1]
 
 # Loop over traits
-for trait in ['pollen_quantity', 'germination_ratio', 'tube_development']:
+for trait in ['pollen_number', 'germination', 'tube_length']:
 
     share = True
-    if trait == 'tube_development':
+    if trait == 'tube_length':
         share = False
 
     score = f'score_{trait}'
@@ -72,9 +72,9 @@ for trait in ['pollen_quantity', 'germination_ratio', 'tube_development']:
         )
 
         # Set limits
-        if trait == 'pollen_quantity':
+        if trait == 'pollen_number':
             ax.set_ylim(-0.05, 0.25)
-        elif trait == 'germination_ratio':
+        elif trait == 'germination':
             ax.set_ylim(-0.05, 1.05)
 
         ax.set_ylabel('')
