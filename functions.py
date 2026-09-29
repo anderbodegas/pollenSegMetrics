@@ -222,22 +222,22 @@ def compute_metrics_pollen(n_pixels: list, confusion_matrix: np.array):
     n_bg, n_ng, n_gg, n_pt = n_pixels
     (
         impact_matrix_pollen_quantity,
-        impact_matrix_germination,
+        impact_matrix_germination_ratio,
         impact_matrix_tube_development
     ) = compute_impact_matrices(n_pixels)
 
     # Compute pollen metrics
     n_tot = n_bg + n_ng + n_gg + n_pt
     metric_pollen_quantity = (n_ng + n_gg) / n_tot
-    metric_germination = n_gg / (n_ng + n_gg) if (n_ng + n_gg) > 0 else 0
+    metric_germination_ratio = n_gg / (n_ng + n_gg) if (n_ng + n_gg) > 0 else 0
     metric_tube_development = n_pt / n_gg if n_gg > 0 else 0
 
     # Compute expected impacts
     ei_pollen_quantity = (
         confusion_matrix * np.abs(impact_matrix_pollen_quantity)
     ).sum()
-    ei_germination = (
-        confusion_matrix * np.abs(impact_matrix_germination)
+    ei_germination_ratio = (
+        confusion_matrix * np.abs(impact_matrix_germination_ratio)
     ).sum()
     ei_tube_development = (
         confusion_matrix * np.abs(impact_matrix_tube_development)
@@ -245,10 +245,10 @@ def compute_metrics_pollen(n_pixels: list, confusion_matrix: np.array):
 
     return (
         metric_pollen_quantity,
-        metric_germination,
+        metric_germination_ratio,
         metric_tube_development,
         ei_pollen_quantity,
-        ei_germination,
+        ei_germination_ratio,
         ei_tube_development
     )
 
@@ -589,7 +589,7 @@ def compute_impact_matrices(n_pixels: list):
     ])
 
     # Impact matrix for GR
-    impact_matrix_germination = np.array([
+    impact_matrix_germination_ratio = np.array([
         [0., I2, I3, 0.],
         [I4, 0., I6, I4],
         [I5, -I6, 0., I5],
@@ -606,7 +606,7 @@ def compute_impact_matrices(n_pixels: list):
 
     return (
         impact_matrix_pollen_quantity,
-        impact_matrix_germination,
+        impact_matrix_germination_ratio,
         impact_matrix_tube_development
     )
 
