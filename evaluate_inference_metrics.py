@@ -16,14 +16,14 @@ import seaborn as sns
 #-----------------------------------------------------------------------------#
 
 map_traits = {
-    'pollen_number': 'Pollen Quantity',
-    'germination': 'Germination Rate',
+    'pollen_quantity': 'Pollen Quantity',
+    'germination_ratio': 'Germination Ratio',
     'tube_development': 'Tube Development'
 }
 
 map_metrics_latex = {
-    'pollen_number': r'$PQ$',
-    'germination': r'$GR$',
+    'pollen_quantity': r'$PQ$',
+    'germination_ratio': r'$GR$',
     'tube_development': r'$TD$'
 }
 
@@ -32,7 +32,7 @@ metrics = pd.read_excel('inference/inference_metrics_revised.xlsx')
 metrics['species'] = metrics['image_name'].str.split('_').str[1]
 
 # Loop over traits
-for trait in ['pollen_number', 'germination', 'tube_development']:
+for trait in ['pollen_quantity', 'germination_ratio', 'tube_development']:
 
     share = True
     if trait == 'tube_development':
@@ -72,9 +72,9 @@ for trait in ['pollen_number', 'germination', 'tube_development']:
         )
 
         # Set limits
-        if trait == 'pollen_number':
+        if trait == 'pollen_quantity':
             ax.set_ylim(-0.05, 0.25)
-        elif trait == 'germination':
+        elif trait == 'germination_ratio':
             ax.set_ylim(-0.05, 1.05)
 
         ax.set_ylabel('')
