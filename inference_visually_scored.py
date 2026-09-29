@@ -201,8 +201,8 @@ for (
         f'Germination ratio → Score: {score_germination} | GR:'
         f'{100 * metric_germination:.2f}% | ' + r'$\widehat{EI}_{GR}$ :' +
         f'{ei_germination:.2e}\n'
-        f'Tube length → Score: {score_tube_length} | TL:'
-        f'{metric_tube_length:.2f} | ' + r'$\widehat{EI}_{TL}$ :' +
+        f'Tube development → Score: {score_tube_length} | TD:'
+        f'{metric_tube_length:.2f} | ' + r'$\widehat{EI}_{TD}$ :' +
         f'{ei_tube_length:.2e}\n'
     )
     fig.suptitle(title, fontsize = 14)
