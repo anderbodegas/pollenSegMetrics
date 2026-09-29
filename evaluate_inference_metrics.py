@@ -18,13 +18,13 @@ import seaborn as sns
 map_traits = {
     'pollen_number': 'Pollen Quantity',
     'germination': 'Germination Rate',
-    'tube_length': 'Tube Length'
+    'tube_development': 'Tube Development'
 }
 
 map_metrics_latex = {
     'pollen_number': r'$PQ$',
     'germination': r'$GR$',
-    'tube_length': r'$TL$'
+    'tube_development': r'$TD$'
 }
 
 # Read visual scores and revised model metrics
@@ -32,10 +32,10 @@ metrics = pd.read_excel('inference/inference_metrics_revised.xlsx')
 metrics['species'] = metrics['image_name'].str.split('_').str[1]
 
 # Loop over traits
-for trait in ['pollen_number', 'germination', 'tube_length']:
+for trait in ['pollen_number', 'germination', 'tube_development']:
 
     share = True
-    if trait == 'tube_length':
+    if trait == 'tube_development':
         share = False
 
     score = f'score_{trait}'
