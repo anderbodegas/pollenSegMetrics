@@ -39,9 +39,9 @@ thresh_dict = {}
 #-----------------------------------------------------------------------------#
 
 # Get logarithms
-metrics['ei_pollen_number_log'] = np.log10(metrics['ei_pollen_number'])
-metrics['ei_germination_log'] = np.log10(metrics['ei_germination'])
-metrics['ei_tube_length_log'] = np.log10(metrics['ei_tube_length'])
+metrics['ei_pollen_number_log'] = np.log(metrics['ei_pollen_number'])
+metrics['ei_germination_log'] = np.log(metrics['ei_germination'])
+metrics['ei_tube_length_log'] = np.log(metrics['ei_tube_length'])
 
 # Get maps
 traits_to_ei = {
@@ -52,7 +52,7 @@ traits_to_ei = {
 latex_ylabel = {
     'pollen_number': r'$\widehat{EI}_{PQ}$',
     'germination': r'$\widehat{EI}_{GR}$',
-    'tube_length': r'$\widehat{EI}_{TL}$'
+    'tube_length': r'$\widehat{EI}_{TD}$'
 }
 
 #-----------------------------------------------------------------------------#
@@ -89,12 +89,9 @@ for j, sp in enumerate(species_ordered):
             ax.axis('off')
             continue
 
-        # Compute threshold as 1.5 * IQR over Q3
-        q1 = data.quantile(0.25)
+        # Compute threshold as percentile 95%
         q2 = data.quantile(0.5)
-        q3 = data.quantile(0.75)
-        iqr = q3 - q1
-        thresh = q3 + 1.5 * iqr
+        thresh = data.quantile(0.95)
         thresh_dict[f'{trait}_{sp}'] = thresh
 
         # Plot histogram
@@ -165,5 +162,5 @@ for trait in ['germination', 'tube_length']:
         if ei_trait > thresh_dict[f'{trait}_{sp}']:
             shutil.copy(
                 f'inference/plots/{image_name}.png',
-                f'inference/high_ei_{trait}/{image_name}.png',
+                f'{folder_plots}/{image_name}.png',
             )
