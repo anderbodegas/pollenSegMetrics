@@ -221,35 +221,35 @@ def compute_metrics_pollen(n_pixels: list, confusion_matrix: np.array):
     # Get counts and impact matrices
     n_bg, n_ng, n_gg, n_pt = n_pixels
     (
-        impact_matrix_pollen_quantity,
-        impact_matrix_germination_ratio,
-        impact_matrix_tube_development
+        impact_matrix_pollen_number,
+        impact_matrix_germination,
+        impact_matrix_tube_length
     ) = compute_impact_matrices(n_pixels)
 
     # Compute pollen metrics
     n_tot = n_bg + n_ng + n_gg + n_pt
-    metric_pollen_quantity = (n_ng + n_gg) / n_tot
-    metric_germination_ratio = n_gg / (n_ng + n_gg) if (n_ng + n_gg) > 0 else 0
-    metric_tube_development = n_pt / n_gg if n_gg > 0 else 0
+    metric_pollen_number = (n_ng + n_gg) / n_tot
+    metric_germination = n_gg / (n_ng + n_gg) if (n_ng + n_gg) > 0 else 0
+    metric_tube_length = n_pt / n_gg if n_gg > 0 else 0
 
     # Compute expected impacts
-    ei_pollen_quantity = (
-        confusion_matrix * np.abs(impact_matrix_pollen_quantity)
+    ei_pollen_number = (
+        confusion_matrix * np.abs(impact_matrix_pollen_number)
     ).sum()
-    ei_germination_ratio = (
-        confusion_matrix * np.abs(impact_matrix_germination_ratio)
+    ei_germination = (
+        confusion_matrix * np.abs(impact_matrix_germination)
     ).sum()
-    ei_tube_development = (
-        confusion_matrix * np.abs(impact_matrix_tube_development)
+    ei_tube_length = (
+        confusion_matrix * np.abs(impact_matrix_tube_length)
     ).sum()
 
     return (
-        metric_pollen_quantity,
-        metric_germination_ratio,
-        metric_tube_development,
-        ei_pollen_quantity,
-        ei_germination_ratio,
-        ei_tube_development
+        metric_pollen_number,
+        metric_germination,
+        metric_tube_length,
+        ei_pollen_number,
+        ei_germination,
+        ei_tube_length
     )
 
 #-----------------------------------------------------------------------------#
@@ -581,7 +581,7 @@ def compute_impact_matrices(n_pixels: list):
     I11 = (-G - T) / (G ** 2 + G) if G > 0 else np.nan
 
     # Impact matrix for PQ
-    impact_matrix_pollen_quantity = np.array([
+    impact_matrix_pollen_number = np.array([
         [0., I1, I1, 0.],
         [-I1, 0., 0., -I1],
         [-I1, 0., 0., -I1],
@@ -589,7 +589,7 @@ def compute_impact_matrices(n_pixels: list):
     ])
 
     # Impact matrix for GR
-    impact_matrix_germination_ratio = np.array([
+    impact_matrix_germination = np.array([
         [0., I2, I3, 0.],
         [I4, 0., I6, I4],
         [I5, -I6, 0., I5],
@@ -597,7 +597,7 @@ def compute_impact_matrices(n_pixels: list):
     ])
 
     # Impact matrix for TD
-    impact_matrix_tube_development = np.array([
+    impact_matrix_tube_length = np.array([
         [0., 0., I7, I8],
         [0., 0., I7, I8],
         [I9, I9, 0., I10],
@@ -605,25 +605,7 @@ def compute_impact_matrices(n_pixels: list):
     ])
 
     return (
-        impact_matrix_pollen_quantity,
-        impact_matrix_germination_ratio,
-        impact_matrix_tube_development
+        impact_matrix_pollen_number,
+        impact_matrix_germination,
+        impact_matrix_tube_length
     )
-
-#-----------------------------------------------------------------------------#
-
-def controled_round(real_numers: list):
-
-    S = int(np.round(sum(real_numers)))
-    integer_numbers = [int(np.floor(x)) for x in real_numers]
-    D = S - sum(integer_numbers)
-    indexes = sorted(
-        range(len(real_numers)),
-        key = lambda i: real_numers[i] - np.floor(real_numers[i]),
-        reverse = True
-    )
-
-    for i in indexes[:D]:
-        integer_numbers[i] += 1
-
-    return integer_numbers
