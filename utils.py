@@ -74,7 +74,7 @@ test_metrics = {
     'frecall': list(),
     'ei_pollen_number': list(),
     'ei_germination': list(),
-    'ei_tube_length': list()
+    'ei_tube_development': list()
 }
 
 # Inference metrics
@@ -88,7 +88,7 @@ inference_metrics = {
     'metric_tube_length': list(),
     'ei_pollen_number': list(),
     'ei_germination': list(),
-    'ei_tube_length': list()
+    'ei_tube_development': list()
 }
 
 #-----------------------------------------------------------------------------#
