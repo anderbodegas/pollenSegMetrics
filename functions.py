@@ -609,3 +609,21 @@ def compute_impact_matrices(n_pixels: list):
         impact_matrix_germination,
         impact_matrix_tube_length
     )
+
+#-----------------------------------------------------------------------------#
+
+def controled_round(real_numers: list):
+
+    S = int(np.round(sum(real_numers)))
+    integer_numbers = [int(np.floor(x)) for x in real_numers]
+    D = S - sum(integer_numbers)
+    indexes = sorted(
+        range(len(real_numers)),
+        key = lambda i: real_numers[i] - np.floor(real_numers[i]),
+        reverse = True
+    )
+
+    for i in indexes[:D]:
+        integer_numbers[i] += 1
+
+    return integer_numbers
