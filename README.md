@@ -1,4 +1,4 @@
-# pollen-seg-metrics
+# pollenSegMetrics
 
 This repository provides scripts to replicate the work at 'Semantic Segmentation for Robust Pollen Viability Assessment'.
 
